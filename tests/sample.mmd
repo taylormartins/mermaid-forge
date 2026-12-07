@@ -1,0 +1,8 @@
+%% Hand-written sample, loaded to prove the parser handles common Mermaid.
+flowchart LR
+    A([Start]) --> B{Ready?}
+    B -->|Yes| C[/Load .mmd/]
+    B -- No --> D[(Fix the file)]
+    D -.-> B
+    C ==> E((Exported))
+    E --> F{{Ship it}}
