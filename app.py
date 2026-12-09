@@ -15,7 +15,7 @@ import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = "1.1"
+VERSION = "1.2"
 BASE = Path(getattr(sys, "_MEIPASS", Path(__file__).parent))
 WEB = BASE / "web"
 MAX_LOAD = 4 * 1024 * 1024

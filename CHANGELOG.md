@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2 - 2026-12-09
+
+- Diagram text now uses bundled VT323 (clear uppercase and lowercase) instead of Silkscreen; the app chrome keeps Silkscreen.
+- The preview panel is resizable by dragging the divider; double-click resets it. A BIG/BACK button expands the preview to most of the window at 100%.
+- TIDY now orders each layer by the average position of its neighbours, centres each layer, and uses tighter spacing.
+- Preview starts at 90% instead of 75%; FIT still shows the whole diagram.
+- Added a cleaned Project Request example to the Downloads folder (not in the repo).
+
 ## 1.1 - 2026-12-07
 
 - Header now reads "FLOWCHART EDITOR" without the "PIXEL" label. No functional changes.

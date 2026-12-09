@@ -30,9 +30,14 @@ A visual editor for Mermaid flowcharts. Drag shapes onto the canvas, drag a port
 | Preview theme | PURPLE (default), PAPER, or INK. The theme is embedded in the downloaded code. |
 | Download | `DOWNLOAD .MMD` (code is also on the CODE tab; COPY copies it) |
 | Load | `LOAD` opens a `.mmd`, `.mermaid` or `.txt` flowchart |
-| Preview zoom | `-` and `+` change the preview size; the middle button fits the whole diagram |
+| Preview zoom | `-` and `+` change the preview size; `FIT` shows the whole diagram |
+| Resize preview | Drag the divider between the canvas and preview; double-click it to reset. `BIG` expands the preview to most of the window at 100%; `BACK` restores it. |
 
 Every edit is also saved automatically. The EXE writes `%LOCALAPPDATA%\MermaidForge\autosave.json` and restores it on the next launch; the browser version uses local storage. `NEW` clears the canvas after a confirmation.
+
+## Fonts
+
+Diagram text uses **VT323**, bundled offline: it has clearly different uppercase and lowercase letters. The surrounding app chrome stays in the house Silkscreen pixel font. The preview and the exported `.mmd` both name VT323 with a monospace fallback, so another Mermaid renderer still gets a readable diagram if VT323 is not installed.
 
 ## Shapes
 
@@ -50,13 +55,14 @@ powershell -File build.ps1
 
 The script regenerates `app.ico` and `icon.png` from the 16x16 pixel art in `make_icon.py`, then builds `dist\MermaidForge.exe` with PyInstaller (one file, windowed, no console).
 
-Version: 1.1. Every change bumps `VERSION` in `app.py` and the header in `web/index.html`, with a line in `CHANGELOG.md`.
+Version: 1.2. Every change bumps `VERSION` in `app.py` and the header in `web/index.html`, with a line in `CHANGELOG.md`.
 
 ## Files
 
 - `web/index.html` - the whole editor (UI, canvas, Mermaid generator/parser, live preview)
 - `web/mermaid.min.js` - Mermaid, bundled offline (MIT, licence alongside)
-- `web/Silkscreen-Regular.ttf` - the house pixel font (OFL, licence alongside)
+- `web/Silkscreen-Regular.ttf` - the house pixel font for the UI (OFL, licence alongside)
+- `web/VT323-Regular.ttf` - readable diagram font, clear upper and lower case (OFL, licence alongside)
 - `app.py` - local static server, native open/save dialogs, single window, autosave file
 - `make_icon.py` - 16x16 flowchart icon, written without smoothing
 - `tests/smoke.py`, `tests/layout.py`, `tests/shapes.py`, `tests/autosave.py`, `tests/open_path.py` - Playwright checks, plus `tests/sample.mmd` and PowerShell window helpers
